@@ -1,0 +1,60 @@
+{
+  "name": "dsh-wechat-webot",
+  "version": "0.1.0",
+  "description": "Standalone third-party DeepSeek Harness (Cordis Bundle) WeChat channel plugin powered by WeChat WebOT (webot.stream.v1).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dalven Istari",
+  "homepage": "https://docs.wechatwe.bot",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "cordis-bundle",
+    "wechat",
+    "wechat-webot",
+    "channel-plugin"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1",
+    "yaml": "^2.7.0"
+  }
+}

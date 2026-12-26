@@ -1,0 +1,36 @@
+# DeepSeek Harness Cordis Bundle patch for dsh-wechat-webot.
+# Connects a DeepSeek Harness profile to WeChat via the public WeChat WebOT
+# webot.stream.v1 protocol (Cloud: https://api.wechatwe.bot, Local: http://127.0.0.1:28781).
+# Docs: https://docs.wechatwe.bot
+
+- insert:
+    - id: dsh-wechat-webot
+      name: 'dsh-wechat-webot'
+      inject: [agents, sessions]
+      config:
+        # WeChat WebOT API base URL (cloud or local client loopback endpoint)
+        baseUrl: !!js process.env.WEBOT_BASE_URL ?? 'https://api.wechatwe.bot'
+        # Public API key issued in WeChat WebOT Dashboard or local client UI
+        apiKey: !!js process.env.WEBOT_API_KEY
+        # Bound virtual device ID
+        deviceId: !!js process.env.WEBOT_DEVICE_ID
+        # Bound WeChat account ID (e.g. wxid_...)
+        accountId: !!js process.env.WEBOT_ACCOUNT_ID
+        # Unique consumer ID: 16..64 chars matching ^[A-Za-z0-9_-]{16,64}$
+        consumerId: !!js process.env.WEBOT_CONSUMER_ID
+        # Event subscriptions (comma-separated env override; defaults to ['MESSAGE'])
+        subscriptions: !!js "process.env.WEBOT_SUBSCRIPTIONS ? process.env.WEBOT_SUBSCRIPTIONS.split(',').map(s => s.trim()).filter(Boolean) : ['MESSAGE']"
+        # Require @mention for @chatroom group messages before forwarding to the agent
+        groupRequireMention: !!js "(process.env.WEBOT_GROUP_REQUIRE_MENTION ?? 'true') !== 'false'"
+        # Agent inbox delivery mode: 'followup' | 'steer'
+        deliveryMode: !!js process.env.WEBOT_DELIVERY_MODE ?? 'followup'
+        # Fallback heartbeat timeout (ms) when server heartbeat frames stop arriving
+        heartbeatFallbackMs: !!js Number(process.env.WEBOT_HEARTBEAT_FALLBACK_MS ?? 45000)
+        # Polling interval (ms) for async outbound send operations (QUEUED/MAY_HAVE_SENT/UNKNOWN)
+        pollIntervalMs: !!js Number(process.env.WEBOT_POLL_INTERVAL_MS ?? 1000)
+        # Maximum poll attempts before reporting an unresolved UNKNOWN send result
+        pollMaxAttempts: !!js Number(process.env.WEBOT_POLL_MAX_ATTEMPTS ?? 30)
+        # Minimum reconnect backoff delay (ms)
+        reconnectMinMs: !!js Number(process.env.WEBOT_RECONNECT_MIN_MS ?? 1000)
+        # Maximum reconnect backoff delay (ms)
+        reconnectMaxMs: !!js Number(process.env.WEBOT_RECONNECT_MAX_MS ?? 30000)
