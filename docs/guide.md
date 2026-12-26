@@ -1,5 +1,7 @@
 # dsh-wechat-webot Guide
 
+English | [简体中文](./guide.zh.md) · [Back to README](../README.md)
+
 Complete configuration and operations guide for the standalone **DeepSeek Harness (Cordis Bundle)** WeChat channel plugin.
 
 - Product home: https://wechatwe.bot
